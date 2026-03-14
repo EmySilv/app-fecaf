@@ -1,50 +1,127 @@
-# Welcome to your Expo app 👋
+# 👗 MODA — Catálogo Interativo Mobile
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo mobile de catálogo de moda desenvolvido em React Native com Expo, consumindo a API pública [DummyJSON](https://dummyjson.com). Permite navegar por produtos femininos e masculinos, visualizar detalhes de cada item e gerenciar um carrinho de compras.
 
-## Get started
+---
 
-1. Install dependencies
+## 📱 Telas
 
-   ```bash
-   npm install
-   ```
+<div>
+    <img src="./img/loginScreen.png" alt="Login Page" width="200px" />
+    <img src="./img/productListScreen.png" alt="Lists of Products Page" width="200px" />
+    <img src="./img/productDetailScreen.png" alt="Products Details Page" width="200px" />
+</div>
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## 🚀 Como executar
 
-In the output, you'll find options to open the app in a
+### Pré-requisitos
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- [Node.js](https://nodejs.org/) (versão 18 ou superior)
+- [Expo CLI](https://docs.expo.dev/get-started/installation/)
+- Aplicativo **Expo Go** no celular ou emulador Android/iOS
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+### Instalação
 
 ```bash
-npm run reset-project
+# 1. Clone o repositório
+git clone https://github.com/seu-usuario/app-fecaf.git
+cd app-fecaf
+
+# 2. Instale as dependências
+npm install
+
+# 3. Inicie o projeto
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Executar no dispositivo
 
-## Learn more
+- **Android/iOS físico:** Abra o Expo Go e escaneie o QR Code exibido no terminal
+- **Emulador Android:** Pressione `a` no terminal
+- **Simulador iOS:** Pressione `i` no terminal (apenas macOS)
 
-To learn more about developing your project with Expo, look at the following resources:
+### Credenciais de acesso
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```
+Email:  usuario@moda.com
+Senha:  moda123
+```
 
-## Join the community
+---
 
-Join our community of developers creating universal apps.
+## 🛠️ Tecnologias utilizadas
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+| Tecnologia                     | Uso                                       |
+| ------------------------------ | ----------------------------------------- |
+| React Native                   | Framework mobile                          |
+| Expo                           | Plataforma de desenvolvimento             |
+| Axios                          | Consumo da API REST                       |
+| React Navigation               | Navegação entre telas                     |
+| @expo/vector-icons             | Ícones (MaterialCommunityIcons, Ionicons) |
+| react-native-safe-area-context | Área segura em todos os dispositivos      |
+
+---
+
+## 📁 Estrutura do projeto
+
+```
+app-fecaf/
+├── App.js                          # Ponto de entrada da aplicação
+├── context/
+│   ├── AuthContext.js              # Gerenciamento de autenticação
+│   └── CartContext.js              # Gerenciamento do carrinho e favoritos
+├── navigation/
+│   └── AppNavigator.js             # Configuração de rotas
+├── screens/
+│   ├── LoginScreen.js              # Tela de login
+│   ├── ProductListScreen.js        # Listagem de produtos com tabs
+│   ├── ProductDetailsScreen.js     # Detalhes do produto
+│   └── CartScreen.js               # Carrinho de compras
+├── components/
+│   ├── ProductCard.js              # Card de produto reutilizável
+│   └── LoadingSpinner.js           # Indicador de carregamento
+├── services/
+│   └── api.js                      # Configuração do Axios e chamadas à API
+├── styles/
+│   ├── LoginScreen.styles.js
+│   ├── ProductListScreen.styles.js
+│   ├── ProductDetailScreen.styles.js
+│   ├── CartScreen.styles.js
+│   ├── ProductCard.styles.js
+│   └── LoadingSpinner.styles.js
+└── app.json                        # Configuração do Expo
+```
+
+---
+
+## 🌐 API utilizada
+
+**Base URL:** `https://dummyjson.com`
+
+| Endpoint                             | Descrição                         |
+| ------------------------------------ | --------------------------------- |
+| `GET /products/category/{categoria}` | Lista produtos por categoria      |
+| `GET /products/{id}`                 | Detalhes de um produto específico |
+
+**Categorias Femininas:** `womens-bags`, `womens-dresses`, `womens-jewellery`, `womens-shoes`, `womens-watches`
+
+**Categorias Masculinas:** `mens-shirts`, `mens-shoes`, `mens-watches`
+
+---
+
+## ✨ Funcionalidades
+
+- ✅ Login simulado com validação de campos e feedback de erro
+- ✅ Listagem de produtos separada por abas (Feminino / Masculino)
+- ✅ Filtro por categoria via chips horizontais
+- ✅ Busca em tempo real por nome do produto
+- ✅ Pull-to-refresh para recarregar produtos
+- ✅ Tela de detalhes com seleção de cor e tamanho
+- ✅ Favoritar produto com ícone de coração
+- ✅ Adicionar ao carrinho com feedback visual
+- ✅ Carrinho com controle de quantidade e remoção de itens
+- ✅ Logout que limpa sessão e retorna ao login
+- ✅ Tratamento de erros e estados de carregamento
+- ✅ Layout responsivo compatível com Android e iOS
